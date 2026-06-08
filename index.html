@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python知识外脑 - 谭春旭 3220105601</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 50px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+
+        .student-info {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        nav {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 25px;
+            padding-left: 18px;
+            border-left: 5px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-subtitle {
+            font-size: 1.15rem;
+            color: #555;
+            margin: 25px 0 15px;
+            padding-left: 12px;
+            border-left: 3px solid #764ba2;
+            font-weight: 600;
+        }
+
+        .homework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .homework-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e8f0 100%);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .homework-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            border-color: #667eea;
+        }
+
+        .homework-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .homework-card .hw-meta {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .homework-card p {
+            color: #5a6672;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .homework-card .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Homework Detail Section */
+        .hw-detail {
+            background: #fafbfc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 5px solid #764ba2;
+        }
+
+        .hw-detail h4 {
+            color: #34495e;
+            margin: 20px 0 10px;
+            font-size: 1.1rem;
+        }
+
+        .hw-detail p {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .hw-detail .feature-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        .hw-detail .feature-list li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 0.93rem;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .hw-detail .feature-list li::before {
+            content: "✓";
+            color: #27ae60;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin: 15px 0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        p code {
+            background: #f0f2f5;
+            color: #c0392b;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .solution-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .solution-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .solution-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 0.9rem;
+            color: #555;
+            vertical-align: top;
+        }
+
+        .solution-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .links-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .links-list li {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            padding: 18px 20px;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+
+        .links-list li:hover {
+            transform: translateX(5px);
+        }
+
+        .links-list a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .links-list a:hover {
+            color: #667eea;
+        }
+
+        .links-list .link-desc {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+        }
+
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-left: 4px solid #f39c12;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .tip-card h4 {
+            color: #856404;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .tip-card p {
+            color: #856404;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 20px 0;
+            color: #2d5016;
+        }
+
+        .summary-box strong {
+            color: #1a365d;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .data-viz-note {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #2c3e50;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .card { padding: 20px; }
+            nav { gap: 10px; font-size: 0.85rem; }
+            pre { font-size: 0.75rem; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python知识外脑</h1>
+            <p>以终为始，打造个人专属知识库 · 记录学习过程</p>
+            <p>所学所思 · 作业展示 · 易错点总结 · 实用链接</p>
+            <div class="student-info">学号：3220105601 | 姓名：谭春旭 | 专业：环境工程</div>
+        </header>
+
+        <nav>
+            <a href="#hw1">作业一</a>
+            <a href="#hw2">作业二</a>
+            <a href="#hw3">作业三</a>
+            <a href="#resources">学习资源</a>
+            <a href="#pitfalls">易错知识点</a>
+        </nav>
+
+        <!-- ============ 作业概览 ============ -->
+        <section class="card">
+            <h2 class="card-title">📝 我的三次作业</h2>
+            <div class="homework-grid">
+                <div class="homework-card" onclick="document.getElementById('hw1').scrollIntoView({behavior:'smooth'})">
+                    <h3>🎓 作业一：校园生活游戏</h3>
+                    <div class="hw-meta">校园生活的三种实现方法</div>
+                    <p>基于Python的交互式文字游戏，模拟四年大学生活，包含学分、绩点、健康管理系统。</p>
+                    <span class="btn">查看详情 →</span>
+                </div>
+                <div class="homework-card" onclick="document.getElementById('hw2').scrollIntoView({behavior:'smooth'})">
+                    <h3>🔢 作业二：数列求和库 1.0</h3>
+                    <div class="hw-meta">三种数列求和的多种方法</div>
+                    <p>实现24种不同的数列求和算法，涵盖迭代、函数式、递归、数值稳定、向量化、并行、流式等8大类。</p>
+                    <span class="btn">查看详情 →</span>
+                </div>
+                <div class="homework-card" onclick="document.getElementById('hw3').scrollIntoView({behavior:'smooth'})">
+                    <h3>📊 作业三：电商数据分析</h3>
+                    <div class="hw-meta">金融学专业数据分析</div>
+                    <p>利用Python对电商平台商品数据进行全面可视化分析，挖掘价格、评分、销量、互动量之间的关系。</p>
+                    <span class="btn">查看详情 →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 作业一：校生游戏 ============ -->
+        <section class="card" id="hw1">
+            <h2 class="card-title">🎓 作业一：校园生活游戏</h2>
+            <p style="color:#555; margin-bottom:15px;"><strong>项目名称：</strong>校生游戏 · 我的大学：顺利毕业 | <strong>难度：</strong>⭐⭐⭐</p>
+
+            <div class="hw-detail">
+                <h4>📌 项目简介</h4>
+                <p>这是一个基于Python的交互式文字模拟游戏。玩家扮演一名大学生，需要在四年时间内合理安排学习、社团与运动，同时管理好身体健康和心理健康，最终完成140学分并达到总均绩≥2.0才能顺利毕业。</p>
+
+                <h4>🎯 游戏规则</h4>
+                <ul class="feature-list">
+                    <li>4年时间，需要修满140学分且总均绩≥2.0才能毕业</li>
+                    <li>身体≤20或心理≤35会被休学，游戏结束</li>
+                    <li>每学年有4个短学期，每个短学期可以选择一个行动（学习/社团/运动）和方式（独自/结伴）</li>
+                    <li>每学年最多修35学分，超出上限的课程会被自动跳过</li>
+                    <li>学识值决定期末考试分数区间，均绩≥4.0且身体健康可获得奖学金</li>
+                </ul>
+
+                <h4>💡 核心功能模块</h4>
+                <ul class="feature-list">
+                    <li><strong>学分系统：</strong>26门可选课程（A-Z），每门1.0-5.5学分，随机生成</li>
+                    <li><strong>绩点计算：</strong>calc_gpa() 函数根据分数换算绩点（95分以上5.0，60分以下0.0）</li>
+                    <li><strong>行动系统：</strong>学习提升学识、社团消耗健康、运动恢复健康</li>
+                    <li><strong>输入验证：</strong>对用户输入进行合法性检查，防止无效选项</li>
+                    <li><strong>结果判定：</strong>根据最终学分和均绩判定"毕业"或"延毕"</li>
+                </ul>
+
+                <h4>🧠 AI 优化过程</h4>
+                <p>初版代码存在以下问题：①绩点计算方式错误（用年份作为分母）；②未对选课输入做验证；③无学分上限控制；④学识值可能为负数。通过与AI对话迭代优化，增加了输入验证、学分上限、错误提示等健壮性功能，游戏体验显著提升。</p>
+
+                <h4>📝 核心代码（优化后）</h4>
+<pre><code>import random
+
+def calc_gpa(score):
+    if score >= 95:
+        return 5.0
+    elif score < 60:
+        return 0.0
+    else:
+        return 4.8 - (94 - score) // 3 * 0.3
+
+total_credit = 0
+body = 100
+mind = 100
+total_weighted_gp = 0
+over = 0
+
+print("🎓 欢迎来到《我的大学：顺利毕业》\n")
+print("📋 游戏规则：")
+print("  - 4年时间，需要修满140学分且总均绩≥2.0才能毕业")
+print("  - 身体≤20或心理≤35会被休学，游戏结束")
+print("  - 每学年有4个短学期，每个短学期可以选择一个行动")
+print("  - 行动方式会影响效果，结伴通常更健康但效率可能更低\n")
+
+for year in range(1, 5):
+    if over == 1:
+        break
+    print(f"======= 第 {year} 学年 =======")
+    current_gpa = total_weighted_gp / total_credit if total_credit != 0 else 0
+    print(f"身体：{body} | 心理：{mind} | 学分：{total_credit} | 均绩：{current_gpa:.2f}")
+
+    courses = {}
+    for i in range(65, 91):
+        inte = random.randint(1, 5)
+        deci = random.choice([0, 5])
+        courses[chr(i)] = inte + deci / 10
+
+    print("\n可选课程：")
+    for code, credit in courses.items():
+        print(f"  {code}: {credit}学分", end="  ")
+        if (ord(code) - 64) % 6 == 0:
+            print()
+    print()
+
+    select = [c.upper() for c in input("请选课（空格分隔）：").split()]
+    max_credit_per_year = 35
+    year_credit = 0
+    selected_courses = []
+    for c in select:
+        if c in courses:
+            if year_credit + courses[c] <= max_credit_per_year:
+                year_credit += courses[c]
+                selected_courses.append(c)
+            else:
+                print(f"⚠️ 课程{c}学分超出上限（每学年最多35学分），已自动跳过")
+        else:
+            print(f"⚠️ 课程{c}不存在，已自动跳过")
+
+    print(f"\n成功选课：{selected_courses}")
+    print(f"本学年学分：{year_credit}\n")
+
+    if year_credit == 0:
+        print("⚠️ 警告：你本学年没有选任何课程！\n")
+
+    study = 0
+    for term in range(4):
+        print(f"--- 第 {term+1} 短学期 ---")
+        while True:
+            act = input("选择行动：1学习 2社团 3运动：")
+            if act in ["1", "2", "3"]: break
+            print("输入错误！请输入1、2或3")
+        while True:
+            way = input("选择方式：1独自 2结伴：")
+            if way in ["1", "2"]: break
+            print("输入错误！请输入1或2")
+
+        if act == "1":
+            if way == "1":
+                study += 12; body -= 16; mind -= 12
+            else:
+                study += random.randint(8, 15); body -= 8; mind += 6
+        elif act == "2":
+            if way == "1":
+                study -= random.randint(3, 10); body -= 15; mind -= 8
+            else:
+                study -= 4; body -= 10; mind += 15
+        elif act == "3":
+            if way == "1":
+                study += 1; body += 25; mind += 10
+            else:
+                study += 4; body += random.randint(12, 20); mind += random.randint(8, 15)
+
+        study = max(0, study)
+        print(f"学识：{study} | 身体：{body} | 心理：{mind}\n")
+
+        if body <= 20 or mind <= 35:
+            print("⚠️ 健康严重不达标，休学处理，游戏结束！")
+            over = 1; break
+
+    if over == 1: break
+
+    print("\n📝 期末考试：")
+    year_weighted_gp = 0
+    for c in selected_courses:
+        if study > 33:
+            s = random.randint(85, 100)
+        elif study >= 24:
+            s = random.randint(72, 93)
+        elif study >= 16:
+            s = random.randint(54, 81)
+        else:
+            s = random.randint(0, 64)
+        gp = calc_gpa(s)
+        year_weighted_gp += gp * courses[c]
+        print(f"课程{c}：{s}分 → 绩点{gp:.2f}")
+
+    year_gpa = year_weighted_gp / year_credit if year_credit != 0 else 0
+    total_weighted_gp += year_weighted_gp
+    total_credit += year_credit
+    print(f"\n本学年均绩：{year_gpa:.2f}")
+
+    if year_gpa >= 4.0 and body >= 60:
+        print("🎉 获得学年奖学金！健康+15")
+        body += 15; body += 18; mind += 18
+    print()
+
+if over == 0:
+    final_gpa = total_weighted_gp / total_credit if total_credit != 0 else 0
+    print(f"======= 毕业结果 =======")
+    print(f"总学分：{total_credit} | 总均绩：{final_gpa:.2f}")
+    if total_credit >= 140 and final_gpa >= 2.0:
+        print("\n🎓 恭喜你！顺利毕业！")
+    else:
+        print("\n⚠️ 学分或绩点不达标，延毕！")
+        if total_credit < 140:
+            print(f"  学分不足：还差{140 - total_credit}学分")
+        if final_gpa < 2.0:
+            print(f"  绩点不足：还差{2.0 - final_gpa:.2f}")</code></pre>
+
+                <h4>📚 学习收获</h4>
+                <ul class="feature-list">
+                    <li>掌握了 <code>input()</code> 交互与输入验证的处理方法</li>
+                    <li>理解了 <code>for/while</code> 循环与 <code>break</code> 跳出逻辑</li>
+                    <li>学会了用字典存储键值对数据（课程-学分映射）</li>
+                    <li>体会到"以终为始"的编程思想：先明确输出目标，再设计数据结构</li>
+                    <li>通过与AI对话迭代，学会了代码健壮性优化思路</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ 作业二：数列求和库 ============ -->
+        <section class="card" id="hw2">
+            <h2 class="card-title">🔢 作业二：数列求和库 1.0</h2>
+            <p style="color:#555; margin-bottom:15px;"><strong>作品名称：</strong>数列求和库 1.0 | <strong>难度：</strong>⭐⭐</p>
+
+            <div class="hw-detail">
+                <h4>📌 项目简介</h4>
+                <p>系统总结了8大类共24种Python数列求和方法，从最基础的for循环到最复杂的并行计算和数值稳定算法。每种方法都标注了原理、适用场景和已知"坑"，便于对照学习。</p>
+
+                <h4>🗂️ 八大分类总览</h4>
+                <table class="solution-table">
+                    <thead>
+                        <tr><th>分类</th><th>编号</th><th>方法名称</th><th>适用场景</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="5"><span class="category-badge">迭代类</span></td>
+                            <td>1</td><td>基础for循环累加</td><td>通用场景，新手最常用</td></tr>
+                        <tr><td>2</td><td>while循环索引累加</td><td>需手动控制遍历位置</td></tr>
+                        <tr><td>3</td><td>for-else结构求和</td><td>判断列表是否完整遍历</td></tr>
+                        <tr><td>4</td><td>列表推导式求和</td><td>需过滤/转换元素再求和</td></tr>
+                        <tr><td>5</td><td>生成器表达式求和</td><td>超大数组、内存受限场景</td></tr>
+                        <tr><td rowspan="3"><span class="category-badge">函数式</span></td>
+                            <td>6</td><td>内置原生sum</td><td>绝大多数常规场景，官方推荐</td></tr>
+                        <tr><td>7</td><td>reduce归约求和</td><td>函数式编程，灵活替换累加逻辑</td></tr>
+                        <tr><td>8</td><td>map映射后求和</td><td>需对所有元素做统一运算</td></tr>
+                        <tr><td rowspan="4"><span class="category-badge">递归类</span></td>
+                            <td>9</td><td>基础递归求和</td><td>教学演示递归思想</td></tr>
+                        <tr><td>10</td><td>尾递归求和</td><td>追求递归性能的小规模数据</td></tr>
+                        <tr><td>11</td><td>分治递归求和</td><td>可拓展并行计算的大数据数组</td></tr>
+                        <tr><td>12</td><td>归并风格递归求和</td><td>分布式、分组计算场景</td></tr>
+                        <tr><td rowspan="3"><span class="category-badge">数值稳定</span></td>
+                            <td>13</td><td>math.fsum浮点稳定求和</td><td>大量浮点数求和，精度要求高</td></tr>
+                        <tr><td>14</td><td>Kahan浮点补偿求和</td><td>浮点数据量级差异极大</td></tr>
+                        <tr><td>15</td><td>Neumaier改进求和</td><td>超大规模浮点数组、科学计算</td></tr>
+                        <tr><td rowspan="3"><span class="category-badge">向量化</span></td>
+                            <td>16</td><td>Numpy向量化求和</td><td>数值矩阵，科学计算</td></tr>
+                        <tr><td>17</td><td>numpy.add.reduce归约</td><td>numpy生态下的链式运算</td></tr>
+                        <tr><td>18</td><td>Pandas序列求和</td><td>数据分析、表格数据</td></tr>
+                        <tr><td rowspan="2"><span class="category-badge">并行类</span></td>
+                            <td>19</td><td>多进程并行求和</td><td>十亿级超大数组、CPU多核机器</td></tr>
+                        <tr><td>20</td><td>Numba JIT并行求和</td><td>循环密集型求和</td></tr>
+                        <tr><td rowspan="2"><span class="category-badge">流式类</span></td>
+                            <td>21</td><td>迭代器流式求和</td><td>无限迭代器、内存极小的设备</td></tr>
+                        <tr><td>22</td><td>文件流逐行读取求和</td><td>超大文本日志、离线文件数据</td></tr>
+                        <tr><td rowspan="2"><span class="category-badge">特殊类</span></td>
+                            <td>23</td><td>等差数列O(1)公式求和</td><td>纯等差数列，时间复杂度最优</td></tr>
+                        <tr><td>24</td><td>矩阵乘法全局求和</td><td>矩阵运算体系内的附带求和</td></tr>
+                    </tbody>
+                </table>
+
+                <h4>💡 关键算法代码示例</h4>
+                <p><strong>① 基础迭代（解法1）</strong></p>
+<pre><code>def sum_for(lst):
+    total = 0
+    for num in lst:
+        total += num
+    return total</code></pre>
+
+                <p><strong>② 生成器表达式（解法5）— 内存友好</strong></p>
+<pre><code>def sum_gen_comp(lst):
+    return sum(num for num in lst)
+# 不创建临时列表，边遍历边累加</code></pre>
+
+                <p><strong>③ Kahan补偿求和（解法14）— 浮点精度</strong></p>
+<pre><code>def sum_kahan(lst):
+    s = 0.0
+    c = 0.0  # 误差补偿
+    for num in lst:
+        y = num - c
+        t = s + y
+        c = (t - s) - y
+        s = t
+    return s
+# 对比测试：sum_kahan([1e16, 1.0, -1e16]) 正确返回 1.0</code></pre>
+
+                <p><strong>④ 分治递归（解法11）— 可并行化</strong></p>
+<pre><code>def sum_divide(lst):
+    if len(lst) == 0: return 0
+    if len(lst) == 1: return lst[0]
+    mid = len(lst) // 2
+    return sum_divide(lst[:mid]) + sum_divide(lst[mid:])</code></pre>
+
+                <p><strong>⑤ 多进程并行（解法19）— CPU加速</strong></p>
+<pre><code>from concurrent.futures import ProcessPoolExecutor
+
+def chunk_sum(chunk):
+    return sum(chunk)
+
+def sum_multiprocess(lst, chunk_num=4):
+    chunks = [lst[i::chunk_num] for i in range(chunk_num)]
+    with ProcessPoolExecutor() as executor:
+        res = executor.map(chunk_sum, chunks)
+    return sum(res)</code></pre>
+
+                <div class="summary-box">
+                    <strong>📊 性能对比结论：</strong><br>
+                    · 普通场景首选 <code>内置sum()</code>，C底层实现最快<br>
+                    · 浮点数精度问题用 <code>math.fsum()</code> 或 Kahan补偿<br>
+                    · 大型数值数组用 <code>numpy.sum()</code> 向量化加速<br>
+                    · 超大规模数据用多进程并行，小数据量反而有开销<br>
+                    · 递归方法Python有深度限制，不推荐工程使用
+                </div>
+
+                <h4>📚 学习收获</h4>
+                <ul class="feature-list">
+                    <li>一个简单的"求和"问题竟然有24种不同解法，理解了算法选择的重要性</li>
+                    <li>认识到浮点数精度问题的本质：<code>0.1 + 0.2 != 0.3</code> 的底层原因</li>
+                    <li>掌握了 <code>functools.reduce</code>、<code>map</code> 等函数式编程工具</li>
+                    <li>理解了"时间复杂度"和"空间复杂度"的权衡关系</li>
+                    <li>学会了多进程、Numba JIT等高级性能优化手段</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ 作业三：电商数据分析 ============ -->
+        <section class="card" id="hw3">
+            <h2 class="card-title">📊 作业三：电商数据分析</h2>
+            <p style="color:#555; margin-bottom:15px;"><strong>项目：</strong>电商平台商品数据分布特征与核心变量相关性分析 | <strong>工具：</strong>Pandas + Matplotlib + Seaborn</p>
+
+            <div class="hw-detail">
+                <h4>📌 项目背景</h4>
+                <p>随着电子商务行业的快速发展，海量商品交易数据蕴含着丰富的市场规律和消费者行为特征。本项目利用Python数据分析工具，对电商平台公开商品信息数据集进行全面的可视化分析，挖掘数据背后的商业价值。</p>
+
+                <h4>📋 数据集字段</h4>
+                <ul class="feature-list">
+                    <li><strong>商品基本信息：</strong>到手价、原价</li>
+                    <li><strong>评价信息：</strong>产品评分、店铺评分（满分5.0）</li>
+                    <li><strong>销售信息：</strong>销售量、互动数、评论数</li>
+                    <li><strong>衍生指标：</strong>折扣率 = (原价 - 到手价) / 原价 × 100%</li>
+                </ul>
+
+                <h4>🔧 数据预处理</h4>
+<pre><code># 类型转换与缺失值处理
+df['到手价'] = pd.to_numeric(df['到手价'], errors='coerce')
+df['原价'] = pd.to_numeric(df['原价'], errors='coerce')
+df['店铺评分'] = pd.to_numeric(df['店铺评分'], errors='coerce')
+df['评分'] = pd.to_numeric(df['评分'], errors='coerce')
+df['销售量'] = pd.to_numeric(df['销售量'], errors='coerce')
+df['互动数'] = pd.to_numeric(df['互动数'], errors='coerce')
+df['评论数'] = pd.to_numeric(df['评论数'], errors='coerce')
+
+# 计算折扣率
+df['折扣率'] = ((df['原价'] - df['到手价']) / df['原价'] * 100).round(2)
+
+# 描述性统计
+print(df[['到手价', '原价', '评分', '店铺评分', '销售量', '互动数']].describe())</code></pre>
+
+                <h4>📈 可视化分析（直方图 + 核密度曲线）</h4>
+<pre><code>import matplotlib.pyplot as plt
+import seaborn as sns
+from matplotlib import rcParams
+
+rcParams['font.sans-serif'] = ['SimHei', 'Arial Unicode MS', 'DejaVu Sans']
+rcParams['axes.unicode_minus'] = False
+
+fig1, axes = plt.subplots(2, 3, figsize=(18, 12))
+fig1.suptitle('AGILE 量表 - 电商数据分布分析', fontsize=20, fontweight='bold', y=0.98)
+
+columns_to_plot = [
+    ('到手价', '到手价格（元）', '#3498db'),
+    ('评分', '产品评分', '#2ecc71'),
+    ('店铺评分', '店铺评分', '#e74c3c'),
+    ('销售量', '销售量', '#f39c12'),
+    ('互动数', '互动数量', '#9b59b6'),
+    ('折扣率', '折扣率（%）', '#1abc9c')
+]
+
+for idx, (col, label, color) in enumerate(columns_to_plot):
+    row, col_idx = idx // 3, idx % 3
+    ax = axes[row, col_idx]
+    data = df[col].dropna()
+    ax.hist(data, bins=15, color=color, alpha=0.6, edgecolor='black', linewidth=0.5, density=True)
+    sns.kdeplot(data, ax=ax, color=color, linewidth=2)
+    mean_val, median_val = data.mean(), data.median()
+    ax.axvline(mean_val, color='red', linestyle='--', linewidth=2, label=f'均值：{mean_val:.2f}')
+    ax.axvline(median_val, color='blue', linestyle='--', linewidth=2, label=f'中位数：{median_val:.2f}')
+    ax.set_xlabel(label, fontsize=11, fontweight='bold')
+    ax.set_title(f'{label}分布', fontsize=12, fontweight='bold')
+    ax.legend(fontsize=9)
+
+plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+plt.savefig('agile_distribution_analysis.png', dpi=300, bbox_inches='tight')</code></pre>
+
+                <h4>🔍 关键发现</h4>
+                <ul class="feature-list">
+                    <li><strong>到手价：</strong>右偏分布，均值3517.40元 远高于中位数2464.15元，少数高价商品拉高整体均价</li>
+                    <li><strong>产品/店铺评分：</strong>左偏分布，均值和中位数均为4.50，大部分商品评分集中在4.0-5.0分</li>
+                    <li><strong>互动数量：</strong>极端右偏分布，均值211868.62 高于中位数200000.00，少数爆款商品获得极高互动量</li>
+                    <li><strong>折扣率：</strong>呈现双峰分布，峰值约为10%和25%，平台上主要存在两种主流折扣力度</li>
+                </ul>
+
+                <h4>🔗 变量相关性分析（散点图矩阵 + 趋势线）</h4>
+<pre><code>numeric_cols = ['到手价', '评分', '店铺评分', '销售量', '互动数', '折扣率']
+df_plot = df[numeric_cols].dropna()
+
+# 创建 3×3 散点图矩阵（9组核心变量对比）
+fig2, axes = plt.subplots(3, 3, figsize=(18, 16))
+comparisons = [
+    (0, 1, '到手价', '评分', '价格 - 评分关系'),
+    (0, 3, '到手价', '销售量', '价格 - 销售量关系'),
+    (3, 4, '销售量', '互动数', '销售量 - 互动数关系'),
+    # ... 更多对比组合
+]
+
+for idx, (i, j, x_col, y_col, title) in enumerate(comparisons):
+    ax = axes[idx // 3, idx % 3]
+    x_data, y_data = df_plot.iloc[:, i], df_plot.iloc[:, j]
+    # 散点（颜色表示折扣率高低）
+    ax.scatter(x_data, y_data, c=df_plot['折扣率'], cmap='RdYlBu',
+               s=100, alpha=0.6, edgecolors='black', linewidth=0.5)
+    # 趋势线 + 相关系数r
+    z = np.polyfit(x_data, y_data, 1)
+    p = np.poly1d(z)
+    ax.plot(x_data, p(x_data), "r--", alpha=0.8, linewidth=2,
+            label=f'趋势线 (r={np.corrcoef(x_data, y_data)[0,1]:.2f})')</code></pre>
+
+                <h4>📝 主要结论</h4>
+                <ul class="feature-list">
+                    <li><strong>价格与评分：</strong>弱正相关（r≈0.1-0.2），高价商品评分略高但相关性不显著</li>
+                    <li><strong>评分与销量：</strong>相关性较弱（r≈0.1），评分并不是影响销量的唯一因素</li>
+                    <li><strong>销量与互动数：</strong>显著正相关（r>0.7），互动量可作为预测销量的重要指标</li>
+                    <li><strong>折扣策略：</strong>中低价位商品更倾向于使用10%或25%的折扣力度促销</li>
+                </ul>
+
+                <h4>💼 运营建议</h4>
+                <ul class="feature-list">
+                    <li><strong>定价策略：</strong>参考市场价格分布合理定价，中低价商品配合10%/25%折扣促销</li>
+                    <li><strong>流量运营：</strong>优化商品标题、主图、详情页以提升点击率和互动量，从而带动销量</li>
+                    <li><strong>品质提升：</strong>高评分仍然是消费者购买决策重要参考，持续提升商品品质</li>
+                    <li><strong>数据质量：</strong>本次分析中销售量存在缺失值/异常值，需加强数据采集质量控制</li>
+                </ul>
+
+                <div class="summary-box">
+                    <strong>🚀 未来改进方向：</strong><br>
+                    · 引入商品类别、品牌、发货地等字段，进行更细致的分类分析<br>
+                    · 尝试使用机器学习算法（如随机森林、XGBoost）构建销量预测模型<br>
+                    · 进行时间序列分析，研究商品销量和价格的季节性变化规律
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 学习资源 ============ -->
+        <section class="card" id="resources">
+            <h2 class="card-title">🌐 学习Python的优质资源</h2>
+            <ul class="links-list">
+                <li>
+                    <a href="https://docs.python.org/zh-cn/3/" target="_blank">📖 Python官方文档（中文）</a>
+                    <span class="link-desc">最权威的Python参考资料，适合随时查阅</span>
+                </li>
+                <li>
+                    <a href="https://www.runoob.com/python/python-tutorial.html" target="_blank">📘 菜鸟教程 - Python</a>
+                    <span class="link-desc">入门友好，配有大量代码示例</span>
+                </li>
+                <li>
+                    <a href="https://leetcode-cn.com/" target="_blank">💻 LeetCode 中国</a>
+                    <span class="link-desc">算法练习平台，提升编程思维</span>
+                </li>
+                <li>
+                    <a href="https://www.lintcode.com/" target="_blank">🎯 LintCode</a>
+                    <span class="link-desc">编程面试题库，分类细致</span>
+                </li>
+                <li>
+                    <a href="https://realpython.com/" target="_blank">📰 Real Python</a>
+                    <span class="link-desc">高质量进阶文章与教程</span>
+                </li>
+                <li>
+                    <a href="https://pandas.pydata.org/docs/" target="_blank">🐼 Pandas 官方文档</a>
+                    <span class="link-desc">数据分析必备库的完整指南</span>
+                </li>
+                <li>
+                    <a href="https://matplotlib.org/stable/contents.html" target="_blank">📊 Matplotlib 文档</a>
+                    <span class="link-desc">Python可视化绘图标准库</span>
+                </li>
+                <li>
+                    <a href="https://seaborn.pydata.org/" target="_blank">🎨 Seaborn</a>
+                    <span class="link-desc">基于Matplotlib的高级统计可视化库</span>
+                </li>
+                <li>
+                    <a href="https://numpy.org/doc/" target="_blank">🔢 NumPy 文档</a>
+                    <span class="link-desc">科学计算的基础包，向量化运算核心</span>
+                </li>
+                <li>
+                    <a href="https://www.kaggle.com/" target="_blank">🏆 Kaggle</a>
+                    <span class="link-desc">数据科学竞赛平台，真实项目实战</span>
+                </li>
+                <li>
+                    <a href="https://github.com/vinta/awesome-python" target="_blank">⭐ Awesome Python</a>
+                    <span class="link-desc">GitHub精选的Python框架、库、资源列表</span>
+                </li>
+                <li>
+                    <a href="https://stackoverflow.com/questions/tagged/python" target="_blank">💬 Stack Overflow</a>
+                    <span class="link-desc">遇到问题时最可靠的问答社区</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ============ 易错知识点 ============ -->
+        <section class="card" id="pitfalls">
+            <h2 class="card-title">⚠️ Python易错知识点总结</h2>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <h4>❌ 缩进混乱</h4>
+                    <p>Python使用缩进来表示代码块（而非花括号），混合使用空格和制表符会导致 <code>IndentationError</code>。建议统一使用4个空格，并在编辑器中设置"将Tab转换为空格"。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 可变对象作为默认参数</h4>
+                    <p>如 <code>def func(lst=[]): lst.append(1)</code>。默认参数在函数定义时只计算一次，后续调用会共享同一列表对象。应改为 <code>def func(lst=None): if lst is None: lst = []</code>。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ == 与 is 的误用</h4>
+                    <p><code>==</code> 比较值是否相等，<code>is</code> 比较对象身份（内存地址）。Python对小整数(-5~256)有缓存机制，<code>is</code> 对大整数可能返回False。判断None应始终用 <code>is None</code>。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 全局变量未声明</h4>
+                    <p>在函数内部修改全局变量需要先用 <code>global</code> 声明，否则Python会将其视为局部变量导致 <code>UnboundLocalError</code>。只读访问则无需声明。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 循环迭代时修改列表</h4>
+                    <p>在 <code>for item in lst:</code> 循环中 <code>remove</code> 或 <code>pop</code> 元素会导致索引错乱。正确做法：① 倒序遍历 ② 使用列表推导式生成新列表 ③ 迭代副本。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 浮点数精度问题</h4>
+                    <p><code>0.1 + 0.2 == 0.3</code> 结果为False！因为二进制浮点数无法精确表示十进制小数。需要精确比较时使用 <code>math.isclose()</code> 或 <code>decimal.Decimal</code>。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 字符串不可变性</h4>
+                    <p>字符串是不可变对象，无法通过索引修改单个字符。应使用切片拼接或 <code>str.replace()</code> 创建新字符串，或使用 <code>list</code> 转换后操作。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 异常处理过宽</h4>
+                    <p>避免使用裸 <code>except:</code> 或 <code>except Exception</code> 捕获所有异常，这会隐藏真正的bug。应精确捕获具体异常类型，如 <code>ValueError</code>、<code>FileNotFoundError</code>。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ Python递归深度限制</h4>
+                    <p>Python默认递归深度约为1000层，超过会抛出 <code>RecursionError</code>。深度递归应改用迭代或使用 <code>sys.setrecursionlimit()</code> 调整（不推荐）。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 字典键值缺失判断</h4>
+                    <p>直接访问 <code>dict[key]</code> 若键不存在会抛 <code>KeyError</code>。应使用 <code>dict.get(key, default)</code> 或先判断 <code>if key in dict:</code>，或使用 <code>collections.defaultdict</code>。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 循环导入问题</h4>
+                    <p>模块A导入模块B，模块B又导入模块A → 导致 <code>ImportError</code>。解决：① 重新组织代码结构 ② 将导入语句放入函数内部延迟导入 ③ 将共同依赖提取到第三个模块。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 可变与不可变对象混淆</h4>
+                    <p>列表/字典/集合是可变对象，整数/字符串/元组是不可变对象。函数传参时传递的是对象引用，修改可变对象会影响外部。应使用 <code>.copy()</code> 或 <code>copy.deepcopy()</code>。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 整数除法差异</h4>
+                    <p>Python 3中 <code>/</code> 返回浮点数（如 <code>3/2=1.5</code>），<code>//</code> 才是整除（<code>3//2=1</code>）。注意负数整除会向下取整：<code>-3//2 = -2</code>。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 编码与解码错误</h4>
+                    <p>读写文件时未指定编码可能导致 <code>UnicodeDecodeError</code>。应始终使用 <code>open(file, encoding='utf-8')</code>，或使用 <code>errors='replace'</code> 参数容错处理。</p>
+                </div>
+                <div class="tip-card">
+                    <h4>❌ 变量作用域理解错误</h4>
+                    <p>Python的LEGB规则：Local → Enclosing → Global → Built-in。在嵌套函数中修改外层函数变量需要 <code>nonlocal</code> 声明，这是一个常见但很隐蔽的坑点。</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>🚀 Python知识外脑 · 持续学习，不断进步 · 学号 3220105601 谭春旭</p>
+            <p style="margin-top:8px; font-size:0.85rem;">《Python程序设计》课程项目作业四 - 知识外脑输出</p>
+        </footer>
+    </div>
+</body>
+</html>
